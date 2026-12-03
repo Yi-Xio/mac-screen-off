@@ -1,0 +1,415 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DBDDF0FEFDDFFE17E7E6BB7F /* BrightnessControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 004416B3E2E2FE69462C8B81 /* BrightnessControl.swift */;
+		};
+		9A5D8434472CEF848AC29C8F /* BrightnessState.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5B442E6DDFD6933B613680F0 /* BrightnessState.swift */;
+		};
+		5027BF6FD3B4E032E36EB674 /* SystemBacklight.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1AE59852F3A80E089449AF5B /* SystemBacklight.swift */;
+		};
+		B06D35F45EFD8EDFAC6C6F41 /* RecoveryConnection.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 137ADB682E55F99A8BEDF5BF /* RecoveryConnection.swift */;
+		};
+		6F66EE2A4F2EE8191ED82CDC /* RecoveryServer.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 724332E56E6E070C8522E4AE /* RecoveryServer.swift */;
+		};
+		F6436430E690594E0E98A72F /* main.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3EAC56F8B8420A4E4B6FE4F0 /* main.swift */;
+		};
+		FA22E1EAA4AE05F77F4F32CC /* RecoveryClient.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3AA6B2662BDEA97CDD8D2CD7 /* RecoveryClient.swift */;
+		};
+		4C6602E80C2D194BDEE90174 /* BrightnessControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 004416B3E2E2FE69462C8B81 /* BrightnessControl.swift */;
+		};
+		B7B9B98BA912B6F96E0B0A94 /* BrightnessState.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5B442E6DDFD6933B613680F0 /* BrightnessState.swift */;
+		};
+		4C55BFDF9BD6143E93F0E4E9 /* SystemBacklight.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1AE59852F3A80E089449AF5B /* SystemBacklight.swift */;
+		};
+		D1A4192B26540448513517CD /* RecoveryConnection.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 137ADB682E55F99A8BEDF5BF /* RecoveryConnection.swift */;
+		};
+		D73DB3C60DAE5B1689ED1BEA /* RecoveryServer.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 724332E56E6E070C8522E4AE /* RecoveryServer.swift */;
+		};
+		7B6C071CE0E0C5720EC54397 /* BrightnessRecoveryTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F086E5DF02C6D440B948E88C /* BrightnessRecoveryTests.swift */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		3AA6B2662BDEA97CDD8D2CD7 /* RecoveryClient.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecoveryClient.swift;
+			sourceTree = "<group>";
+		};
+		004416B3E2E2FE69462C8B81 /* BrightnessControl.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = BrightnessControl.swift;
+			sourceTree = "<group>";
+		};
+		5B442E6DDFD6933B613680F0 /* BrightnessState.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = BrightnessState.swift;
+			sourceTree = "<group>";
+		};
+		1AE59852F3A80E089449AF5B /* SystemBacklight.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SystemBacklight.swift;
+			sourceTree = "<group>";
+		};
+		137ADB682E55F99A8BEDF5BF /* RecoveryConnection.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecoveryConnection.swift;
+			sourceTree = "<group>";
+		};
+		724332E56E6E070C8522E4AE /* RecoveryServer.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecoveryServer.swift;
+			sourceTree = "<group>";
+		};
+		3EAC56F8B8420A4E4B6FE4F0 /* main.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = main.swift;
+			sourceTree = "<group>";
+		};
+		F086E5DF02C6D440B948E88C /* BrightnessRecoveryTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = BrightnessRecoveryTests.swift;
+			sourceTree = "<group>";
+		};
+		7269BAFDE2C58C78534088A6 /* MacScreenOffRecovery */ = {
+			isa = PBXFileReference;
+			explicitFileType = "compiled.mach-o.executable";
+			includeInIndex = 0;
+			path = MacScreenOffRecovery;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		82E36251D58AEFF9D4413E77 /* MacScreenOffTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = MacScreenOffTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B0385465E523E4B87D6F4346 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		751125416E0424B998D813B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4813494D137E1631BBA301D5 /* MacScreenOff */ = {
+			isa = PBXGroup;
+			children = (
+				13C4608B5138EBE9B3A45A55 /* App */,
+				6D624D1E23F656AF8225FB53 /* Brightness */,
+				7777409DEF60DA21426CD0EF /* Recovery */,
+				6DC4FAD667A85B8567F612FB /* Tests */,
+				0A3E27B8CA818264D75C8D81 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0A3E27B8CA818264D75C8D81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7269BAFDE2C58C78534088A6 /* MacScreenOffRecovery */,
+				82E36251D58AEFF9D4413E77 /* MacScreenOffTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2876D4CE3FDB2106FE28F642 /* System */ = {
+			isa = PBXGroup;
+			children = (
+				3AA6B2662BDEA97CDD8D2CD7 /* RecoveryClient.swift */,
+			);
+			path = System;
+			sourceTree = "<group>";
+		};
+		13C4608B5138EBE9B3A45A55 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2876D4CE3FDB2106FE28F642 /* System */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6D624D1E23F656AF8225FB53 /* Brightness */ = {
+			isa = PBXGroup;
+			children = (
+				004416B3E2E2FE69462C8B81 /* BrightnessControl.swift */,
+				5B442E6DDFD6933B613680F0 /* BrightnessState.swift */,
+				1AE59852F3A80E089449AF5B /* SystemBacklight.swift */,
+			);
+			path = Brightness;
+			sourceTree = "<group>";
+		};
+		7777409DEF60DA21426CD0EF /* Recovery */ = {
+			isa = PBXGroup;
+			children = (
+				137ADB682E55F99A8BEDF5BF /* RecoveryConnection.swift */,
+				724332E56E6E070C8522E4AE /* RecoveryServer.swift */,
+				3EAC56F8B8420A4E4B6FE4F0 /* main.swift */,
+			);
+			path = Recovery;
+			sourceTree = "<group>";
+		};
+		6DC4FAD667A85B8567F612FB /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				F086E5DF02C6D440B948E88C /* BrightnessRecoveryTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		58DA07BED87165DB65ABBD17 /* MacScreenOffRecovery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C4064426184D54477EF14E8B /* Build configuration list for MacScreenOffRecovery */;
+			buildPhases = (
+				E08D49FB310E841C7F322D60 /* Sources */,
+				B0385465E523E4B87D6F4346 /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = MacScreenOffRecovery;
+			productName = MacScreenOffRecovery;
+			productReference = 7269BAFDE2C58C78534088A6 /* MacScreenOffRecovery */;
+			productType = "com.apple.product-type.tool";
+		};
+		D5960735C42B064C21BE18A8 /* MacScreenOffTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 869A0EB04A7FADF6640F5762 /* Build configuration list for MacScreenOffTests */;
+			buildPhases = (
+				EFD4C947C18F78D62D69DA51 /* Sources */,
+				751125416E0424B998D813B9 /* Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = MacScreenOffTests;
+			productName = MacScreenOffTests;
+			productReference = 82E36251D58AEFF9D4413E77 /* MacScreenOffTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		244210E48437B6556980A702 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				BuildIndependentTargetsInParallel = YES;
+			};
+			buildConfigurationList = 9EB23EB7DEE2B95A46785487 /* Build configuration list for MacScreenOff project */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_CN,
+				en,
+				Base,
+			);
+			mainGroup = 4813494D137E1631BBA301D5 /* MacScreenOff */;
+			productRefGroup = 0A3E27B8CA818264D75C8D81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				58DA07BED87165DB65ABBD17 /* MacScreenOffRecovery */,
+				D5960735C42B064C21BE18A8 /* MacScreenOffTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E08D49FB310E841C7F322D60 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBDDF0FEFDDFFE17E7E6BB7F /* BrightnessControl.swift in Sources */,
+				9A5D8434472CEF848AC29C8F /* BrightnessState.swift in Sources */,
+				5027BF6FD3B4E032E36EB674 /* SystemBacklight.swift in Sources */,
+				B06D35F45EFD8EDFAC6C6F41 /* RecoveryConnection.swift in Sources */,
+				6F66EE2A4F2EE8191ED82CDC /* RecoveryServer.swift in Sources */,
+				F6436430E690594E0E98A72F /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EFD4C947C18F78D62D69DA51 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA22E1EAA4AE05F77F4F32CC /* RecoveryClient.swift in Sources */,
+				4C6602E80C2D194BDEE90174 /* BrightnessControl.swift in Sources */,
+				B7B9B98BA912B6F96E0B0A94 /* BrightnessState.swift in Sources */,
+				4C55BFDF9BD6143E93F0E4E9 /* SystemBacklight.swift in Sources */,
+				D1A4192B26540448513517CD /* RecoveryConnection.swift in Sources */,
+				D73DB3C60DAE5B1689ED1BEA /* RecoveryServer.swift in Sources */,
+				7B6C071CE0E0C5720EC54397 /* BrightnessRecoveryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		99B55B7DCAA9D88D2DD33EFA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = macosx;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SWIFT_VERSION = 6.0;
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_APP_SANDBOX = NO;
+				CLANG_ENABLE_MODULES = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		5AA808537520F2D1CC1CB30A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = macosx;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SWIFT_VERSION = 6.0;
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_APP_SANDBOX = NO;
+				CLANG_ENABLE_MODULES = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		CEED31B0550F455F8996B88C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.yixio.MacScreenOff.Recovery;
+				OTHER_CODE_SIGN_FLAGS = "$(inherited) -i $(PRODUCT_BUNDLE_IDENTIFIER)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		F76E5A95E827E4D24C3B3BFD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.yixio.MacScreenOff.Recovery;
+				OTHER_CODE_SIGN_FLAGS = "$(inherited) -i $(PRODUCT_BUNDLE_IDENTIFIER)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		527465BB2636739930B2EEFD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.yixio.MacScreenOff.Tests;
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		08F95AEC6305895DE524F620 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.yixio.MacScreenOff.Tests;
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9EB23EB7DEE2B95A46785487 /* Build configuration list for MacScreenOff project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				99B55B7DCAA9D88D2DD33EFA /* Debug */,
+				5AA808537520F2D1CC1CB30A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C4064426184D54477EF14E8B /* Build configuration list for MacScreenOffRecovery */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CEED31B0550F455F8996B88C /* Debug */,
+				F76E5A95E827E4D24C3B3BFD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		869A0EB04A7FADF6640F5762 /* Build configuration list for MacScreenOffTests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				527465BB2636739930B2EEFD /* Debug */,
+				08F95AEC6305895DE524F620 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 244210E48437B6556980A702 /* Project object */;
+}
