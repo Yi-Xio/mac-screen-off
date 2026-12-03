@@ -5,15 +5,10 @@
       <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="58DA07BED87165DB65ABBD17" BuildableName="MacScreenOffRecovery" BlueprintName="MacScreenOffRecovery" ReferencedContainer="container:MacScreenOff.xcodeproj"/>
       </BuildActionEntry>
-      <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES">
-  <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="D5960735C42B064C21BE18A8" BuildableName="MacScreenOffTests.xctest" BlueprintName="MacScreenOffTests" ReferencedContainer="container:MacScreenOff.xcodeproj"/>
-</BuildActionEntry>
     </BuildActionEntries>
   </BuildAction>
   <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
-    <Testables>
-      <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="D5960735C42B064C21BE18A8" BuildableName="MacScreenOffTests.xctest" BlueprintName="MacScreenOffTests" ReferencedContainer="container:MacScreenOff.xcodeproj"/></TestableReference>
-    </Testables>
+    <Testables/>
   </TestAction>
   <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES">
     <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="58DA07BED87165DB65ABBD17" BuildableName="MacScreenOffRecovery" BlueprintName="MacScreenOffRecovery" ReferencedContainer="container:MacScreenOff.xcodeproj"/></BuildableProductRunnable>
