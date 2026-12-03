@@ -9,7 +9,7 @@ struct RecoveryServer {
     let logger = Logger(subsystem: "io.github.yixio.MacScreenOff", category: "Recovery")
 
     func run() throws {
-        guard case let .prepare(snapshot)? = try connection.receive(RecoveryRequest.self) else {
+        guard case let .prepare(snapshot)? = try connection.receive(RecoveryRequest.self, timeout: 5_000) else {
             throw RecoveryError.badMessage
         }
         try control.verifyDevices(for: snapshot)

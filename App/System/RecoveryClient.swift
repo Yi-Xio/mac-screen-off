@@ -33,7 +33,14 @@ final class RecoveryClient {
 
     func complete() throws {
         defer { connection.close() }
-        try exchange(.complete)
+        do {
+            try exchange(.complete)
+        } catch {
+            // The caller has already verified restoration. Retire a helper
+            // that missed completion before it can apply a stale snapshot.
+            if process.isRunning { process.terminate() }
+            throw error
+        }
     }
 
     func takeOver() throws {
