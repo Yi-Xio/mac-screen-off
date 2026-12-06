@@ -27,9 +27,9 @@ struct RecoveryServer {
                 case .complete:
                     try? connection.send(RecoveryReply.acknowledged)
                     return
-                case .takeOver:
+                case let .takeOver(pending):
                     try? connection.send(RecoveryReply.acknowledged)
-                    restore(protected, snapshot: snapshot)
+                    restore(protected.intersection(pending), snapshot: snapshot)
                     return
                 }
             }
@@ -51,7 +51,7 @@ struct RecoveryServer {
             for backlight in Backlight.allCases where pending.contains(backlight) {
                 do {
                     let writes = try control.restore(backlight, snapshot: snapshot)
-                    logger.notice("已接管恢复 \(backlight.rawValue, privacy: .public)，亮度写入 \(writes) 次。")
+                    logger.notice("已接管恢复 \(backlight.rawValue, privacy: .public)，\(backlight.controlledSetting, privacy: .public)写入 \(writes) 次。")
                     pending.remove(backlight)
                 } catch BrightnessError.sessionUnavailable, BrightnessError.unavailable {
                     continue

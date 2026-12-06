@@ -23,14 +23,26 @@ actor BacklightTransaction: ModeDevices {
 
     func darken(_ backlight: Backlight) throws {
         guard let recovery, let snapshot else { throw RecoveryError.disconnected }
-        try recovery.protect(backlight)
-        protected.insert(backlight)
-        try control.darken(backlight, snapshot: snapshot)
+        do {
+            try control.darken(backlight, snapshot: snapshot) {
+                try recovery.protect(backlight)
+                protected.insert(backlight)
+            }
+        } catch BrightnessError.keyboardControlChanged {
+            protected.remove(.keyboard)
+            throw BrightnessError.keyboardControlChanged
+        }
         logger.notice("已核对 \(backlight.rawValue, privacy: .public) 归零。")
     }
 
-    func recoveryIsRunning() -> Bool {
-        recovery?.isRunning == true
+    func waitingStatus() -> ModeDeviceStatus {
+        guard recovery?.isRunning == true, let snapshot else { return .recoveryUnavailable }
+        do {
+            return try control.keyboardBacklightIsOff(snapshot: snapshot) ? .ready : .keyboardBacklightUnavailable
+        } catch {
+            logger.error("未能核对等待期间的键盘背光。\(error.localizedDescription, privacy: .public)")
+            return .keyboardBacklightUnavailable
+        }
     }
 
     func restore(deferred: Bool) -> String? {
@@ -44,7 +56,7 @@ actor BacklightTransaction: ModeDevices {
             for backlight in Backlight.allCases where protected.contains(backlight) {
                 do {
                     let writes = try control.restore(backlight, snapshot: snapshot)
-                    logger.notice("已复核 \(backlight.rawValue, privacy: .public) 恢复，亮度写入 \(writes) 次。")
+                    logger.notice("已复核 \(backlight.rawValue, privacy: .public) 恢复，\(backlight.controlledSetting, privacy: .public)写入 \(writes) 次。")
                     protected.remove(backlight)
                 } catch {
                     logger.error("恢复 \(backlight.rawValue, privacy: .public) 待核对。\(error.localizedDescription, privacy: .public)")
@@ -61,7 +73,7 @@ actor BacklightTransaction: ModeDevices {
         }
         do {
             guard let recovery else { throw RecoveryError.disconnected }
-            try recovery.takeOver()
+            try recovery.takeOver(protected)
             return "恢复助手正在处理尚未恢复的亮度设定。"
         } catch {
             logger.error("恢复交接失败。\(error.localizedDescription, privacy: .public)")

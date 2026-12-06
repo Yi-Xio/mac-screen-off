@@ -1,9 +1,12 @@
 import CoreGraphics
 import Darwin
 import Foundation
+import IOKit
 import ObjectiveC
 
 enum SystemBacklight {
+    private typealias KeyboardObjectMethod = @convention(c) (AnyObject, Selector) -> Unmanaged<AnyObject>?
+
     static func open(_ backlight: Backlight) throws -> BacklightDevice {
         switch backlight {
         case .display: try display()
@@ -14,6 +17,14 @@ enum SystemBacklight {
     // Keep the system frameworks loaded for the lifetime of their function pointers.
     private static let displayServices = Result { try SystemFramework("DisplayServices") }
     private static let coreBrightness = Result { try SystemFramework("CoreBrightness") }
+
+    static func isLidClosed() -> Bool {
+        let powerDomain = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
+        guard powerDomain != IO_OBJECT_NULL else { return false }
+        defer { IOObjectRelease(powerDomain) }
+        let property = IORegistryEntryCreateCFProperty(powerDomain, "AppleClamshellState" as CFString, kCFAllocatorDefault, 0)
+        return (property?.takeRetainedValue() as? Bool) == true
+    }
 
     private static func display() throws -> BacklightDevice {
         var count: UInt32 = 0
@@ -47,32 +58,18 @@ enum SystemBacklight {
                 throw BrightnessError.operationFailed("无法读取内屏自动调节设定。")
             }
             return automatic
-        }, writeLevel: { value in
+        }, control: .display(writeLevel: { value in
             guard set(id, value) == 0 else { throw BrightnessError.operationFailed("无法设置内屏亮度。") }
-        })
+        }))
     }
 
     private static func keyboard() throws -> BacklightDevice {
         _ = try coreBrightness.get()
-        guard let clientClass = NSClassFromString("KeyboardBrightnessClient") else {
-            throw BrightnessError.unavailable(.keyboard)
-        }
-        typealias ObjectMethod = @convention(c) (AnyObject, Selector) -> Unmanaged<AnyObject>?
+        let (clientClass, client): (AnyClass, AnyObject) = try makeKeyboardClient("KeyboardBrightnessClient")
         typealias ReadLevel = @convention(c) (AnyObject, Selector, UInt64) -> Float
-        typealias WriteLevel = @convention(c) (AnyObject, Selector, Float, UInt64) -> Bool
         typealias ReadAutomatic = @convention(c) (AnyObject, Selector, UInt64) -> Bool
-        typealias WriteAutomatic = @convention(c) (AnyObject, Selector, Bool, UInt64) -> Bool
 
-        let initializer = NSSelectorFromString("new")
-        guard let method = class_getClassMethod(clientClass, initializer) else {
-            throw BrightnessError.unavailable(.keyboard)
-        }
-        let make = unsafeBitCast(method_getImplementation(method), to: ObjectMethod.self)
-        guard let client = make(clientClass as AnyObject, initializer)?.takeRetainedValue() else {
-            throw BrightnessError.unavailable(.keyboard)
-        }
-
-        let (copySelector, copy) = try keyboardMethod(clientClass, "copyKeyboardBacklightIDs", "@@:", ObjectMethod.self)
+        let (copySelector, copy) = try keyboardMethod(clientClass, "copyKeyboardBacklightIDs", "@@:", KeyboardObjectMethod.self)
         let (builtInSelector, isBuiltIn) = try keyboardMethod(clientClass, "isKeyboardBuiltIn:", "B@:Q", ReadAutomatic.self)
         guard let ids = copy(client, copySelector)?.takeRetainedValue() as? [NSNumber] else {
             throw BrightnessError.unavailable(.keyboard)
@@ -81,23 +78,52 @@ enum SystemBacklight {
         guard builtIn.count == 1, let id = builtIn.first else { throw BrightnessError.unavailable(.keyboard) }
 
         let (getSelector, get) = try keyboardMethod(clientClass, "brightnessForKeyboard:", "f@:Q", ReadLevel.self)
-        let (setSelector, set) = try keyboardMethod(clientClass, "setBrightness:forKeyboard:", "B@:fQ", WriteLevel.self)
         let (autoSelector, automatic) = try keyboardMethod(clientClass, "isAutoBrightnessEnabledForKeyboard:", "B@:Q", ReadAutomatic.self)
-        let (setAutoSelector, setAutomatic) = try keyboardMethod(clientClass, "enableAutoBrightness:forKeyboard:", "B@:BQ", WriteAutomatic.self)
+        let (levelSelector, level) = try keyboardMethod(clientClass, "backlightLevelForKeyboard:", "f@:Q", ReadLevel.self)
 
+        let output = try keyboardOutput(id: id, readLevel: { level(client, levelSelector, id) })
         return BacklightDevice(id: id, readLevel: {
             get(client, getSelector, id)
         }, readAutomatic: {
             automatic(client, autoSelector, id)
-        }, writeLevel: { value in
-            guard set(client, setSelector, value, id) else {
-                throw BrightnessError.operationFailed("无法设置键盘背光。")
+        }, control: .keyboard(output))
+    }
+
+    private static func keyboardOutput(id: UInt64, readLevel: @escaping () -> Float) throws -> KeyboardBacklightOutput {
+        let (clientClass, client): (AnyClass, AnyObject) = try makeKeyboardClient("BrightnessSystemClient")
+        typealias ReadProperty = @convention(c) (AnyObject, Selector, NSString, UInt64) -> Unmanaged<AnyObject>?
+        typealias WriteProperty = @convention(c) (AnyObject, Selector, NSNumber, NSString, UInt64) -> Bool
+
+        let (copySelector, copy) = try keyboardMethod(clientClass, "copyPropertyForKey:keyboardID:", "@@:@Q", ReadProperty.self)
+        let (setSelector, set) = try keyboardMethod(clientClass, "setProperty:withKey:keyboardID:", "B@:@@Q", WriteProperty.self)
+        let key = "DisplayBrightnessFactor" as NSString
+        return KeyboardBacklightOutput(readFactor: {
+            guard let value = copy(client, copySelector, key, id)?.takeRetainedValue() as? NSNumber,
+                  (0...1).contains(value.doubleValue) else {
+                throw BrightnessError.operationFailed("当前系统无法读取键盘背光临时控制状态。")
             }
-        }, writeAutomatic: { enabled in
-            guard setAutomatic(client, setAutoSelector, enabled, id) else {
-                throw BrightnessError.operationFailed("无法设置键盘背光自动调节。")
+            return value.doubleValue
+        }, writeFactor: { factor in
+            guard set(client, setSelector, NSNumber(value: factor), key, id) else {
+                throw BrightnessError.operationFailed("无法设置键盘背光临时控制状态。")
             }
+        }, readLevel: readLevel, adjustmentIsInProgress: {
+            let value = copy(client, copySelector, "KeyboardBacklightABSuspend", id)?.takeRetainedValue() as? NSNumber
+            return value?.boolValue == true
         })
+    }
+
+    private static func makeKeyboardClient(_ name: String) throws -> (AnyClass, AnyObject) {
+        let initializer = NSSelectorFromString("new")
+        guard let clientClass = NSClassFromString(name),
+              let method = class_getClassMethod(clientClass, initializer) else {
+            throw BrightnessError.unavailable(.keyboard)
+        }
+        let make = unsafeBitCast(method_getImplementation(method), to: KeyboardObjectMethod.self)
+        guard let client = make(clientClass as AnyObject, initializer)?.takeRetainedValue() else {
+            throw BrightnessError.unavailable(.keyboard)
+        }
+        return (clientClass, client)
     }
 
     private static func keyboardMethod<Implementation>(

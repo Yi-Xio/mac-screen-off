@@ -5,7 +5,7 @@ enum RecoveryRequest: Codable {
     case prepare(BrightnessSnapshot)
     case protect(Backlight)
     case complete
-    case takeOver
+    case takeOver(Set<Backlight>)
 }
 
 enum RecoveryReply: Codable, Equatable {

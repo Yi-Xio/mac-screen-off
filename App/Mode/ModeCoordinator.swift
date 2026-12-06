@@ -19,11 +19,17 @@ protocol DisplayAssertion: AnyObject {
     func release()
 }
 
+enum ModeDeviceStatus: Sendable {
+    case ready
+    case recoveryUnavailable
+    case keyboardBacklightUnavailable
+}
+
 protocol ModeDevices: Sendable {
     func prepare() async throws
     func darken(_ backlight: Backlight) async throws
     func restore(deferred: Bool) async -> String?
-    func recoveryIsRunning() async -> Bool
+    func waitingStatus() async -> ModeDeviceStatus
 }
 
 @MainActor
@@ -40,12 +46,14 @@ final class ModeCoordinator: ObservableObject {
         case sessionInterrupted
         case inputUnavailable
         case recoveryUnavailable
+        case keyboardBacklightUnavailable
         case quit
 
         var message: String? {
             switch self {
             case .inputUnavailable: "输入监听已停止，熄屏模式已退出。"
             case .recoveryUnavailable: "恢复助手已停止，熄屏模式已退出。"
+            case .keyboardBacklightUnavailable: "键盘背光临时控制已失效，熄屏模式已退出。"
             case .shake, .sessionInterrupted, .quit: nil
             }
         }
@@ -151,8 +159,16 @@ final class ModeCoordinator: ObservableObject {
                 requestExit(.inputUnavailable)
                 return
             }
-            guard await devices.recoveryIsRunning() else {
-                if self.run == run, phase == .waiting { requestExit(.recoveryUnavailable) }
+            let status = await devices.waitingStatus()
+            guard !Task.isCancelled, self.run == run, phase == .waiting else { return }
+            switch status {
+            case .ready:
+                continue
+            case .recoveryUnavailable:
+                requestExit(.recoveryUnavailable)
+                return
+            case .keyboardBacklightUnavailable:
+                requestExit(.keyboardBacklightUnavailable)
                 return
             }
         }

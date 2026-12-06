@@ -6,6 +6,13 @@ import Security
 enum Backlight: String, CaseIterable, Codable, Sendable {
     case display
     case keyboard
+
+    var controlledSetting: String {
+        switch self {
+        case .display: "亮度"
+        case .keyboard: "背光临时控制"
+        }
+    }
 }
 
 struct DesktopSession: Codable, Equatable, Sendable {
@@ -39,6 +46,7 @@ struct BrightnessSnapshot: Codable, Equatable, Sendable {
     let session: DesktopSession
     let display: BrightnessSetting
     let keyboard: BrightnessSetting
+    let keyboardFactor: Double
 
     subscript(_ backlight: Backlight) -> BrightnessSetting {
         switch backlight {
@@ -52,6 +60,7 @@ enum BrightnessError: LocalizedError, Equatable {
     case sessionUnavailable
     case unavailable(Backlight)
     case deviceChanged(Backlight)
+    case keyboardControlChanged
     case operationFailed(String)
 
     var errorDescription: String? {
@@ -61,6 +70,7 @@ enum BrightnessError: LocalizedError, Equatable {
         case .unavailable(.keyboard): "未找到可用的内建键盘背光。"
         case .deviceChanged(.display): "内建显示器与原设定快照不一致。"
         case .deviceChanged(.keyboard): "内建键盘背光与原设定快照不一致。"
+        case .keyboardControlChanged: "键盘背光临时状态已变化，请重新开始。"
         case let .operationFailed(message): message
         }
     }

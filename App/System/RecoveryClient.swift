@@ -43,9 +43,9 @@ final class RecoveryClient {
         }
     }
 
-    func takeOver() throws {
+    func takeOver(_ pending: Set<Backlight>) throws {
         defer { connection.close() }
-        try exchange(.takeOver)
+        try exchange(.takeOver(pending))
     }
 
     private func exchange(_ request: RecoveryRequest) throws {

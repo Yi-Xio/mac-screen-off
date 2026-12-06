@@ -67,6 +67,19 @@ struct ModeTests {
         #expect(harness.steps.suffix(3) == ["stop", "release", "defer"])
     }
 
+    @Test func lossOfKeyboardBacklightControlEndsWaitingAndRestores() async throws {
+        let harness = ModeHarness()
+        let mode = harness.makeMode(monitorInterval: .milliseconds(5))
+        mode.start()
+        try await waitFor(.waiting, mode: mode)
+
+        harness.loseKeyboardBacklightControl()
+        try await waitFor(.idle, mode: mode)
+
+        #expect(harness.steps.suffix(3) == ["stop", "restore", "release"])
+        #expect(mode.message == ModeCoordinator.ExitReason.keyboardBacklightUnavailable.message)
+    }
+
     private func waitFor(_ phase: ModeCoordinator.Phase, mode: ModeCoordinator) async throws {
         let stop = ContinuousClock.now + .seconds(2)
         while mode.phase != phase, ContinuousClock.now < stop {
@@ -78,23 +91,26 @@ struct ModeTests {
 
 private final class ModeHarness: Sendable {
     private let log = Mutex<[String]>([])
+    private let deviceStatus = Mutex<ModeDeviceStatus>(.ready)
     let failDisplay: Bool
     var steps: [String] { log.withLock { $0 } }
+    var waitingStatus: ModeDeviceStatus { deviceStatus.withLock { $0 } }
 
     init(failDisplay: Bool = false) {
         self.failDisplay = failDisplay
     }
 
     func record(_ entry: String) { log.withLock { $0.append(entry) } }
+    func loseKeyboardBacklightControl() { deviceStatus.withLock { $0 = .keyboardBacklightUnavailable } }
 
-    @MainActor func makeMode(denyInput: Bool = false) -> ModeCoordinator {
+    @MainActor func makeMode(denyInput: Bool = false, monitorInterval: Duration = .seconds(1)) -> ModeCoordinator {
         ModeCoordinator(devices: StubModeDevices(harness: self), makeInput: { _ in
             if denyInput { throw EventTapError.permissions([.filtering]) }
             return StubModeInput(harness: self)
         }, claimPower: {
             self.record("assert")
             return StubDisplayAssertion(harness: self)
-        }, sessionIsAvailable: { true })
+        }, sessionIsAvailable: { true }, monitorInterval: monitorInterval)
     }
 }
 
@@ -113,7 +129,7 @@ private struct StubModeDevices: ModeDevices {
         return nil
     }
 
-    func recoveryIsRunning() -> Bool { true }
+    func waitingStatus() -> ModeDeviceStatus { harness.waitingStatus }
 }
 
 private final class StubDisplayAssertion: DisplayAssertion {
